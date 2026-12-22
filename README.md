@@ -1,4 +1,29 @@
-# Shaper
+# DeftlyMetric
+
+**Business intelligence without the complexity.**
+
+DeftlyMetric is a standalone derivative of [Shaper](https://github.com/taleshape-com/shaper) (`Copyright © 2024-2026 Taleshape OÜ`, Mozilla Public License 2.0, commit `022ddfc0f7a2a418ff80a1c90203a5b7bb2c52c5`), maintained by **Shivam Jaiswal** at **Deftly Solutions** (`https://github.com/exe-shivam/DeftlyMetric`).
+
+It preserves Shaper's DuckDB SQL-first analytics engine, PostgreSQL RLS, embedded JS/React SDK, and PDF/PNG/CSV/XLSX reporting while adding verified DeftlyMetric packages under `server/deftly/` for:
+- Multi-workspace management, RBAC, tenant isolation & PostgreSQL RLS helpers
+- Auth hardening, sliding-window rate limiting & OIDC/SSO claim validation
+- Metric governance: KPI catalog, dependency resolver, validation & immutable versioning
+- Ready-to-use BI SQL templates: Sales, Agency, Marketing, Finance/SaaS, Inventory, E-commerce & Customer Retention
+- Connector SSRF protection, timeout/retry policies & credential rotation checks
+- Embedded analytics JWT policies & white-label styling validation
+- Scheduled report validation, threshold alerts with cooldown & CSV formula neutralization
+- SQL resource budget guard, query performance percentiles, HTTP security headers, webhook replay guard & redacted audit logging
+
+Documentation:
+- [docs/CONTRIBUTION_TRACKER.md](docs/CONTRIBUTION_TRACKER.md) - 27 verified engineering contributions
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | [docs/SECURITY.md](docs/SECURITY.md)
+- [docs/WORKSPACES.md](docs/WORKSPACES.md) | [docs/METRIC_GOVERNANCE.md](docs/METRIC_GOVERNANCE.md) | [docs/CONNECTORS.md](docs/CONNECTORS.md) | [docs/EMBEDDING.md](docs/EMBEDDING.md)
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | [docs/BACKUP_RESTORE.md](docs/BACKUP_RESTORE.md) | [docs/TESTING.md](docs/TESTING.md) | [docs/ROADMAP.md](docs/ROADMAP.md)
+- [docs/ATTRIBUTION.md](docs/ATTRIBUTION.md) | [docs/LICENSE_AUDIT.md](docs/LICENSE_AUDIT.md) | [docs/PROVENANCE.md](docs/PROVENANCE.md)
+
+---
+
+## Upstream Shaper Overview
 
 **Open source, SQL-first data dashboards, reports and customer-facing analytics.**
 

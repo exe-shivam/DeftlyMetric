@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: MPL-2.0
+# Production-ready Docker Compose deployment for DeftlyMetric.
+
+services:
+  deftlymetric:
+    image: deftlysolutions/deftlymetric:latest
+    container_name: deftlymetric-app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5454:5454"
+    environment:
+      - SHAPER_ADDR=:5454
+      - SHAPER_DIR=/data
+      - SHAPER_DUCKDB_EXT_DIR=/data/duckdb_extensions
+      - SHAPER_NO_CHROME_SANDBOX=true
+      - SHAPER_NO_OPEN=true
+      # Configure strong secrets in .env (never commit real secrets)
+      - SHAPER_JWT_SECRET=${DEFTLYMETRIC_JWT_SECRET:-}
+      - SHAPER_SESSION_SECRET=${DEFTLYMETRIC_SESSION_SECRET:-}
+    volumes:
+      - deftlymetric_data:/data
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+          cpus: "2.0"
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/shaper", "healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+volumes:
+  deftlymetric_data:
